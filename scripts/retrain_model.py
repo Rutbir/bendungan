@@ -42,19 +42,22 @@ file_name = f"{version_name}.bin"
 with open(file_name, "wb") as f:
     f.write(tflite_model)
 
-# 5. Upload File .bin ke Supabase Storage (Tambahkan file_options dengan upsert=True)
+# 5. Upload File .bin ke Supabase Storage
 with open(file_name, "rb") as f:
     supabase.storage.from_("firmware-ota").upload(
         path=file_name,
         file=f,
-        file_options={"cache-control": "3600", "upsert": "true"}  # <-- Tambahkan parameter ini
+        file_options={"cache-control": "3600", "upsert": "true"}
     )
 
-# Catat Log MLOps ke Tabel DB
+# Buat URL Publik setelah upload berhasil
+public_url = f"{url}/storage/v1/object/public/firmware-ota/{file_name}"
+
+# 6. Catat Log MLOps ke Tabel DB (riwayat_ota_model)
 supabase.table("riwayat_ota_model").insert({
     "versi_firmware": version_name,
     "loss_mae": loss_mae,
-    "binary_url": public_url,
+    "binary_url": public_url,  # <-- Sekarang public_url sudah terdefinisi dengan benar
     "keterangan": "Automated retraining via GitHub Actions"
 }).execute()
 
