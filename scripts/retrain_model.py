@@ -42,11 +42,13 @@ file_name = f"{version_name}.bin"
 with open(file_name, "wb") as f:
     f.write(tflite_model)
 
-# 5. Upload File .bin ke Supabase Storage & Insert Log OTA Table
+# 5. Upload File .bin ke Supabase Storage (Tambahkan file_options dengan upsert=True)
 with open(file_name, "rb") as f:
-    supabase.storage.from_("firmware-ota").upload(file_name, f)
-
-public_url = f"{url}/storage/v1/object/public/firmware-ota/{file_name}"
+    supabase.storage.from_("firmware-ota").upload(
+        path=file_name,
+        file=f,
+        file_options={"cache-control": "3600", "upsert": "true"}  # <-- Tambahkan parameter ini
+    )
 
 # Catat Log MLOps ke Tabel DB
 supabase.table("riwayat_ota_model").insert({
