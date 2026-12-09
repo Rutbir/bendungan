@@ -13,7 +13,7 @@ MQTT_PORT = int(os.getenv("MQTT_PORT", "8883"))
 MQTT_USER = os.environ["MQTT_USER"]
 MQTT_PASS = os.environ["MQTT_PASS"]
 MQTT_CA = os.getenv("MQTT_CA", "emqxsl-ca.crt")
-TOPIC = os.getenv("MQTT_TOPIC", "air/sensor/data")
+TOPIC = os.getenv("MQTT_TOPIC", "")
 
 SUPABASE_URL = os.environ["SUPABASE_URL"]
 SUPABASE_KEY = os.environ["SUPABASE_KEY"]
