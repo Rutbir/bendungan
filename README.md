@@ -71,11 +71,11 @@ MQTT_PORT=8883
 MQTT_USER=your_mqtt_user
 MQTT_PASS=your_mqtt_password
 MQTT_CA=emqxsl-ca.crt
-MQTT_TOPIC=air/sensor/data
+MQTT_TOPIC=yourtopic/.../
 
 SUPABASE_URL=[https://your-project.supabase.co](https://your-project.supabase.co)
 SUPABASE_KEY=your_supabase_service_role_key
-SUPABASE_TABLE=data_bendungan
+SUPABASE_TABLE=your_table_name
 
 Instal dan jalankan layanan *bridge*:
 ```bash
