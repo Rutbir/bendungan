@@ -88,7 +88,7 @@ Tambahkan *Repository Secrets* pada pengaturan GitHub (`SUPABASE_URL` dan `SUPAB
 ---
 
 
-## 👥 Tim Pengembang 
+## Tim Pengembang 
 
 * **Jonathan Hendri Hutajulu** 
 * **Muhammad Alwansyah** 
