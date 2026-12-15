@@ -78,9 +78,8 @@ SUPABASE_KEY=your_supabase_service_role_key
 SUPABASE_TABLE=your_table_name
 
 Instal dan jalankan layanan *bridge*:
-```bash
 pip install -r python scripts/bridge.py
-```
+
 
 ### 3. Otomasi MLOps (`mlops_ota_retrain.yml`)
 Tambahkan *Repository Secrets* pada pengaturan GitHub (`SUPABASE_URL` dan `SUPABASE_KEY`). Workflow akan otomatis melatih ulang model dari data Supabase dan mengunggah file C-header (`model_data.h`) baru ke Supabase Storage. Untuk memperbarui model pada prototipe ESP32, unduh file `.h` terbaru dari Supabase Storage, timpa file `model_data.h` di folder proyek Arduino IDE, lalu kompilasi ulang ke perangkat.
